@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Buat Kamu 💌</title>
+    <!-- Import Font Lucu -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff9a9e;
+            --secondary-pink: #fad0c4;
+            --accent-purple: #a18cd1;
+            --text-dark: #5d4e60;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">🩷</text></svg>'), auto; 
+        }
+
+        body {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Dekorasi Awan di Background */
+        .cloud {
+            position: fixed;
+            background: #fff;
+            border-radius: 100px;
+            opacity: 0.6;
+            z-index: -1;
+            animation: floatCloud linear infinite;
+        }
+        
+        @keyframes floatCloud {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(110vw); }
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 3px 3px 0px var(--primary-pink), 6px 6px 0px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+            background: -webkit-linear-gradient(#fff, #ffe0e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* Kartu Surat (Glassmorphism) */
+        .letter-wrapper {
+            margin-bottom: 30px;
+            perspective: 1000px;
+        }
+
+        .letter-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(161, 140, 209, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 154, 158, 0.4);
+        }
+
+        /* Bagian Atas Surat (Cover) */
+        .letter-cover {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.4);
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.6);
+        }
+
+        .letter-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Segel Hati */
+        .heart-seal {
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.6));
+            transition: transform 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Isi Surat */
+        .letter-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-in-out, padding 0.5s ease;
+            background: rgba(255, 255, 255, 0.5);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #6a5775;
+        }
+
+        .letter-card.open .letter-body {
+            max-height: 800px;
+            padding: 25px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .letter-card.open .heart-seal {
+            transform: rotate(360deg) scale(0);
+            opacity: 0;
+        }
+
+        .letter-content-inner {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(255, 192, 203, 0.2);
+            position: relative;
+        }
+
+        /* Hint Teaser (Di antara surat terakhir dan proposal) */
+        .teaser-hint {
+            margin-top: 30px;
+            margin-bottom: 50px;
+            padding: 15px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.3rem;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .teaser-hint.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: wiggle 2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: translateY(0) rotateZ(0); }
+            15% { transform: translateY(-10px) rotateZ(-5deg); }
+            20% { transform: translateY(0) rotateZ(0); }
+            25% { transform: translateY(-5px) rotateZ(5deg); }
+            30% { transform: translateY(0) rotateZ(0); }
+            100% { transform: translateY(0) rotateZ(0); }
+        }
+
+        /* Partikel Magic (Cursor & Explosion) */
+        .magic-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUpFade 1s forwards;
+            z-index: 9999;
+            font-size: 1.2rem;
+        }
+
+        @keyframes floatUpFade {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(0); opacity: 0; }
+        }
+
+        /* Section Proposal (Hidden) */
+        .proposal-section {
+            margin-top: 50px;
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding-bottom: 50px;
+            
+            /* Hidden State */
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.8) translateY(50px);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .proposal-section.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Hati Besar Pembungkus Teks */
+        .big-heart-bg {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            animation: heartbeatBig 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Rotasi untuk membuat bentuk hati sempurna */
+        .big-heart-bg::before, .big-heart-bg::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .big-heart-bg::before { top: -100px; left: 0; }
+        .big-heart-bg::after { top: 0; left: -100px; }
+        
+        /* Lingkaran putih di tengah hati */
+        .heart-inner-circle {
+            width: 220px;
+            height: 220px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: inset 0 0 15px rgba(255, 192, 203, 0.5);
+        }
+
+        .proposal-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #ff6b81;
+            line-height: 1.2;
+            transform: rotate(-10deg);
+        }
+
+        @keyframes heartbeatBig {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .big-heart-bg, .big-heart-bg::before, .big-heart-bg::after { width: 280px; height: 280px; }
+            .big-heart-bg::before { top: -80px; }
+            .big-heart-bg::after { left: -80px; }
+            .heart-inner-circle { width: 180px; height: 180px; }
+            .proposal-text { font-size: 1.6rem; }
+            .teaser-hint { font-size: 1.1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Clouds -->
+    <div id="clouds-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>Our Story</h1>
+            <p style="color: #fff; margin-top: 10px; font-weight: 600; font-size: 1.1rem;">💌 Buka semua suratnya ya! 💌</p>
+        </header>
+
+        <div class="letters-wrapper">
+            
+            <!-- Surat 1 -->
+            <div class="letter-wrapper">
+                <div class="letter-card" onclick="toggleLetter(this)">
+                    <div class="letter-cover">
+                        <div class="letter-title">🌸 Surat Pertama</div>
+                        <div class="heart-seal">💕</div>
+                    </div>
+                    <div class="letter-body">
+                        <div class="letter-content-inner">
+                            <p>04 Desember kita kenal tanggal itu dan dari awal berniat untuk temenan dan chatan pun sangat aneh "haaii pewaris uzumaki" terus kamu menjawab "haihai uchia kw" AHAHAHAHHA lucu sih kenalan seperti itu tapi dari kenalan kayak gitu ternyata masih awet ya kita. dua hari setelah itu tanggal 06 Desember kita main bareng untuk pertama kalinya di roblox yah mount aneh sih tapi gak apa dan ada sedikit drama lag di aku terus lanjut main twenty one dan yah aku kalah, masih di tanggal yang sama 06 Desember kamu mengajak mutualan sosmed lain dan minta follow tiktok dan aku minta mutualan di ig WLELELELE, kamu kasih ige mu yang aktif lagi berarti fix ini mah ya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surat 2 -->
+            <div class="letter-wrapper">
+                <div class="letter-card" onclick="toggleLetter(this)">
+                    <div class="letter-cover">
+                        <div class="letter-title">✨ Surat Kedua</div>
+                        <div class="heart-seal">💌</div>
+                    </div>
+                    <div class="letter-body">
+                        <div class="letter-content-inner">
+                            <p>tanggal 01 Januari kamu ucapin ulang tahun mama aku dan kamu orang pertama yang capin itu jadi aku suka banget sama sifat kamu disini terus tanggal 2 Januari kita main mc ini sedikit beda karna kita akhirnya mengbrol secara langsung yah awalnya malu banget tapi lama kelamaan jadi gak dan nyaman, hmhm terus tanggal 03 Maret aku lakuin kesalahan dimana aku cuek in kamu dan buat kamu sedih dan nangis mana besoknya tanggal 04 lagi kan ya jadi yah itudeh aku harap kamu bisa maafkan aku DAN ITU UNTUK PERTAMA KALINYA AKU KETIK PANJANG KE SESEORANG, jadi situ aku mulai sayang sama kamu yyaiyai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surat 3 -->
+            <div class="letter-wrapper">
+                <div class="letter-card" onclick="toggleLetter(this)">
+                    <div class="letter-cover">
+                        <div class="letter-title">🌷 Surat Ketiga</div>
+                        <div class="heart-seal">💖</div>
+                    </div>
+                    <div class="letter-body">
+                        <div class="letter-content-inner">
+                            <p>setelah semua itu aku rasa kita semakin banyak chatan dan makin banyak sampe pindah ke line juga makin banyak dan tanggal 20 Mei tanggal lahir aku kamu bener bener ucapin aku tepat jam 12 malam AHAHHAHAHA SUKA BANGET SUMPAHH, terus aku juga makin sayang dan sayang aku terus bertambah setiap saat sama kamu dan itu beneran terus 4 hari setelahnya tanggal 24 Mei kamu mau hubungan kita yang lebih.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hint ini akan muncul setelah surat ke-3 dibaca -->
+            <div class="teaser-hint" id="teaserHint">
+                🤫 Scroll ke bawah lagi ada kejutan! 🎁
+            </div>
+
+        </div>
+
+        <!-- Section Proposal (Tersembunyi sampai dibuka semua surat) -->
+        <section class="proposal-section" id="proposalSection">
+            <div class="big-heart-bg">
+                <div class="heart-inner-circle">
+                    <span class="proposal-text">Wanna be<br>my<br>girlfriend?</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- 1. Background Awan Generator ---
+        function createClouds() {
+            const container = document.getElementById('clouds-container');
+            for(let i=0; i<6; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('cloud');
+                const size = Math.random() * 100 + 100;
+                cloud.style.width = size + 'px';
+                cloud.style.height = (size * 0.6) + 'px';
+                cloud.style.top = Math.random() * 80 + 'vh';
+                cloud.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                cloud.style.animationDelay = (Math.random() * -20) + 's';
+                container.appendChild(cloud);
+            }
+        }
+
+        // --- 2. Cursor Follower (Sparkles) ---
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.85) {
+                createSparkle(e.pageX, e.pageY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const el = document.createElement('div');
+            el.classList.add('magic-particle');
+            el.innerText = ['✨', '🌸', '💖', '⭐'][Math.floor(Math.random() * 4)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1000);
+        }
+
+        // --- 3. Logic Surat ---
+        let readCount = 0;
+        const totalLetters = 3;
+
+        function toggleLetter(card) {
+            const isOpen = card.classList.contains('open');
+            
+            if (!isOpen) {
+                if (!card.dataset.read) {
+                    readCount++;
+                    card.dataset.read = "true";
+                    createExplosion(card);
+                    checkCompletion();
+                }
+                card.classList.add('open');
+            } else {
+                card.classList.remove('open');
+            }
+        }
+
+        function checkCompletion() {
+            if (readCount === totalLetters) {
+                // Beri jeda sedikit biar efek ledakan surat terlihat dulu
+                setTimeout(() => {
+                    revealProposal();
+                }, 500);
+            }
+        }
+
+        function revealProposal() {
+            // 1. Tampilkan Hint Teaser agar user sadar harus scroll
+            const hint = document.getElementById('teaserHint');
+            hint.classList.add('visible');
+
+            // 2. Tampilkan Section Proposal (tapi JANGAN scroll otomatis)
+            const section = document.getElementById('proposalSection');
+            section.classList.add('visible');
+            
+            // 3. Confetti (Opsional, tetap jalan biar meriah di background)
+            startConfetti();
+        }
+
+        // --- 4. Efek Ledakan Imut ---
+        function createExplosion(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top;
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('magic-particle');
+                particle.innerText = ['💕', '🥰', '💌', '😍', '✨'][Math.floor(Math.random() * 5)];
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.fontSize = (Math.random() * 1.5 + 0.5) + 'rem';
+                
+                document.body.appendChild(particle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                particle.animate([
+                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 800,
+                    easing: 'cubic-bezier(0, .9, .57, 1)',
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        // --- 5. Confetti Engine ---
+        function startConfetti() {
+            const colors = ['#ff9a9e', '#a18cd1', '#fad0c4', '#ffdde1', '#ffffff'];
+            for(let i=0; i<80; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.style.position = 'fixed';
+                    conf.style.width = '8px';
+                    conf.style.height = '8px';
+                    conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.top = '-10px';
+                    conf.style.zIndex = '9999';
+                    conf.style.borderRadius = '50%';
+                    document.body.appendChild(conf);
+
+                    const animation = conf.animate([
+                        { transform: `translate3d(0,0,0)`, opacity: 1 },
+                        { transform: `translate3d(${Math.random()*100 - 50}px, 100vh, 0) rotate(720deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 2500 + 2000,
+                        easing: 'linear'
+                    });
+
+                    animation.onfinish = () => conf.remove();
+                }, i * 30);
+            }
+        }
+
+        // Init
+        window.onload = createClouds;
+
+    </script>
+</body>
+</html>
